@@ -13,7 +13,7 @@ const ResultPage = () => {
 
   const total = questions.length;
   
-  // Calculate stats
+  // Menghitung statistik
   let correct = 0;
   questions.forEach((q, index) => {
     if (answers[index] === q.correct_answer) {
@@ -23,7 +23,7 @@ const ResultPage = () => {
 
   const percentage = total > 0 ? Math.round((correct / total) * 100) : 0;
   
-  // Determine Theme
+  // Menentukan Tema Hasil
   const isHighClick = percentage >= 80;
   const isGood = percentage >= 50 && percentage < 80;
   
@@ -113,7 +113,7 @@ const ResultPage = () => {
 
   return (
     <div className="min-h-screen bg-quizizz-pattern flex items-center justify-center p-4 relative overflow-hidden py-12">
-       {/* Confetti for high score */}
+       {/* Konfeti untuk skor tinggi */}
        {isHighClick && (
          <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
             {[...Array(30)].map((_, i) => (
@@ -125,7 +125,7 @@ const ResultPage = () => {
 
       <div className="w-full max-w-2xl relative z-10 flex flex-col gap-6">
         
-        {/* Victory Header */}
+        {/* Judul Kemenangan */}
         <div className="text-center animate-bounce-in">
             <div className="relative inline-block">
                  <h1 className={`text-5xl md:text-6xl font-black text-white italic tracking-wider drop-shadow-[0_5px_5px_rgba(0,0,0,0.3)] transform -rotate-2`}>
@@ -136,13 +136,13 @@ const ResultPage = () => {
             </div>
         </div>
 
-        {/* Main Card */}
+        {/* Kartu Utama */}
         <div className="bg-white rounded-[2.5rem] shadow-2xl border-b-8 border-slate-200 overflow-hidden">
             
-            {/* Score Section */}
+            {/* Bagian Skor */}
             <div className="bg-slate-50 p-8 flex flex-col items-center justify-center border-b-2 border-slate-100 relative">
                  <div className="relative w-48 h-48 flex items-center justify-center">
-                      {/* Decoration Circle */}
+                      {/* Lingkaran Dekorasi */}
                       <div className={`absolute inset-0 rounded-full border-[12px] opacity-20 border-${resultTheme.color}-500`}></div>
                       
                       <div className="text-center z-10">
@@ -165,7 +165,7 @@ const ResultPage = () => {
                  </div>
             </div>
 
-            {/* Answer Review (Simplified list) */}
+            {/* Tinjauan Jawaban (Daftar sederhana) */}
             <div className="p-6 md:p-8 max-h-80 overflow-y-auto custom-scrollbar">
                 <h3 className="text-lg font-black text-slate-700 mb-4 uppercase tracking-wider flex items-center gap-2">
                     <RotateCcw size={20} /> Review Answers
@@ -195,7 +195,7 @@ const ResultPage = () => {
                 </div>
             </div>
 
-            {/* Footer Buttons */}
+            {/* Tombol Bagian Bawah */}
             <div className="p-6 border-t-2 border-slate-100 grid grid-cols-2 gap-4">
                  <button 
                     onClick={handleDownload} 

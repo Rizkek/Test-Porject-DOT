@@ -16,10 +16,28 @@ const LoginPage = () => {
       timePerQuestion: 30
   });
 
+  const [error, setError] = useState('');
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (username) {
-      await login('user@test.com', username, 'student'); // Nilai default untuk kuis sederhana
+    setError('');
+
+    // Validasi Sederhana
+    const trimmedName = username.trim();
+    
+    if (trimmedName.length < 3) {
+        setError('Nama harus memiliki minimal 3 karakter.');
+        return;
+    }
+
+    // Regex: Hanya huruf dan angka (alphanumeric)
+    if (!/^[a-zA-Z0-9 ]+$/.test(trimmedName)) {
+        setError('Nama hanya boleh berisi huruf dan angka.');
+        return;
+    }
+
+    if (trimmedName) {
+      await login('user@test.com', trimmedName, 'student'); // Nilai default untuk kuis sederhana
       startQuiz(config);
       navigate('/');
     }
@@ -40,6 +58,11 @@ const LoginPage = () => {
         </div>
 
         <div className="bg-white rounded-[2rem] p-8 shadow-2xl border-b-8 border-slate-200 ring-4 ring-white/20">
+          {error && (
+            <div className="mb-4 p-3 bg-red-100 text-red-700 rounded-xl border border-red-200 text-sm font-bold text-center animate-pulse">
+                {error}
+            </div>
+          )}
           <form onSubmit={handleSubmit} className="space-y-6">
             
             <div className="space-y-2">
@@ -130,4 +153,4 @@ const LoginPage = () => {
   );
 };
 
-export default 
+export default LoginPage;

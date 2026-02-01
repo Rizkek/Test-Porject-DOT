@@ -46,7 +46,7 @@ const QuizPage = () => {
   if (status === 'active' && questions.length > 0) {
     return (
       <div className="min-h-screen bg-quizizz-pattern flex flex-col items-center justify-center p-4 relative overflow-hidden">
-        {/* Floating Shapes Background */}
+        {/* Latar Belakang Bentuk Mengambang */}
         <div className="quiz-shape shape-triangle" style={{ top: '10%', left: '10%' }}></div>
         <div className="quiz-shape shape-circle" style={{ top: '20%', right: '15%' }}></div>
         <div className="quiz-shape shape-squiggle" style={{ bottom: '15%', left: '20%' }}></div>
@@ -54,7 +54,7 @@ const QuizPage = () => {
         <div className="quiz-shape shape-triangle" style={{ top: '60%', left: '5%' }}></div>
 
         <div className="w-full max-w-5xl z-10 flex flex-col min-h-[90vh]">
-          {/* Header */}
+          {/* Bagian Kepala (Header) */}
           <header className="flex justify-between items-center mb-6 bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg border-b-4 border-slate-200">
             <div className="flex items-center gap-3">
                <div className="bg-indigo-600 text-white p-2 rounded-lg">
@@ -65,12 +65,12 @@ const QuizPage = () => {
             <Timer />
           </header>
 
-          {/* Progress Section */}
+          {/* Bagian Progres */}
           <div className="mb-8 px-2">
             <ProgressBar current={currentIndex + 1} total={questions.length} />
           </div>
           
-          {/* Main Question Area */}
+          {/* Area Pertanyaan Utama */}
           <main className="flex-1 flex flex-col justify-center items-center w-full">
             <QuestionCard />
           </main>

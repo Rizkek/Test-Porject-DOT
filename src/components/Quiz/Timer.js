@@ -4,7 +4,7 @@ import { formatTime } from '../../utils/helpers';
 
 const Timer = () => {
   const { secondsRemaining, totalTime, tick, status } = useQuiz();
-  // Remove local maxTime state logic
+  // Menghapus logika state maxTime lokal
 
 
   useEffect(() => {
@@ -17,10 +17,10 @@ const Timer = () => {
     return () => clearInterval(id);
   }, [status, tick]);
 
-  // Calculate stroke dashoffset for circular progress
+  // Menghitung stroke dashoffset untuk kemajuan melingkar
   const radius = 20;
   const circumference = 2 * Math.PI * radius;
-  // Use totalTime (or fallback to secondsRemaining if 0/undefined to avoid NaNs)
+  // Gunakan totalTime (atau fallback ke secondsRemaining jika 0/undefined untuk mencegah NaN)
   const max = totalTime || secondsRemaining || 1; 
   const progress = Math.max(0, secondsRemaining / max);
   const strokeDashoffset = circumference - (progress * circumference);
@@ -31,7 +31,7 @@ const Timer = () => {
 
   return (
     <div className="relative flex items-center justify-center w-16 h-16">
-        {/* SVG Circle for Progress */}
+        {/* Lingkaran SVG untuk Progres */}
         <svg className="absolute inset-0 transform -rotate-90 w-full h-full" viewBox="0 0 50 50">
             <circle
                 cx="25"
@@ -55,7 +55,7 @@ const Timer = () => {
             />
         </svg>
         
-        {/* Text centered */}
+        {/* Teks di tengah */}
         <div className={`flex flex-col items-center justify-center z-10 ${colorClass} font-bold text-sm`}>
              <span>{formatTime(secondsRemaining)}</span>
         </div>

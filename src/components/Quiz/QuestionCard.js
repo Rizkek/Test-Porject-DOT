@@ -6,14 +6,14 @@ import { Check, ThumbsUp, Sparkles } from 'lucide-react';
 const QuestionCard = () => {
   const { questions, currentIndex, submitAnswer } = useQuiz();
   const [selectedOption, setSelectedOption] = useState(null);
-  const [showFeedback, setShowFeedback] = useState(null); // 'correct' or 'incorrect'
+  const [showFeedback, setShowFeedback] = useState(null); // 'correct' (benar) atau 'incorrect' (salah)
   
   const question = questions[currentIndex];
   
   const handleOptionClick = (option) => {
     setSelectedOption(option);
     
-    // Check correctness for immediate feedback
+    // Memeriksa kebenaran untuk umpan balik instan
     const isCorrect = option === question.correct_answer;
     setShowFeedback(isCorrect ? 'correct' : 'incorrect');
 
@@ -26,7 +26,7 @@ const QuestionCard = () => {
   
   if (!question) return null;
 
-  // Colors for options
+  // Warna untuk opsi jawaban
   const optionColors = [
       { bg: 'bg-red-500', border: 'border-red-700', shadow: 'bg-red-700', text: 'text-white', icon: 'A' },
       { bg: 'bg-blue-500', border: 'border-blue-700', shadow: 'bg-blue-700', text: 'text-white', icon: 'B' },
@@ -36,14 +36,14 @@ const QuestionCard = () => {
 
   return (
     <div className="relative w-full max-w-4xl mx-auto px-4">
-        {/* Feedback Overlay */}
+        {/* Lapisan (Overlay) Umpan Balik */}
         {showFeedback === 'correct' && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in">
                 <div className="animate-bounce-in bg-green-500 text-white px-12 py-8 rounded-[3rem] shadow-2xl flex flex-col items-center gap-4 transform scale-110 border-8 border-white">
                     <ThumbsUp size={80} fill="currentColor" className="animate-wiggle" />
                     <span className="font-black text-4xl tracking-wider">CORRECT!</span>
                 </div>
-                {/* Confetti */}
+                {/* Konfeti */}
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
                     {[...Array(20)].map((_, i) => (
                         <div key={i} className={`absolute w-4 h-4 rounded-full bg-yellow-300 animate-confetti-${i % 3}`} 
@@ -63,7 +63,7 @@ const QuestionCard = () => {
         )}
 
         <div className="bg-white rounded-[2.5rem] p-6 md:p-10 shadow-2xl border-b-8 border-slate-200">
-            {/* Question Header */}
+            {/* Kepala Pertanyaan */}
             <div className="flex justify-between items-center mb-6">
                  <span className="bg-indigo-100 text-indigo-700 px-4 py-1.5 rounded-full text-sm font-extrabold tracking-wide uppercase flex items-center gap-2">
                      {decodeHtml(question.category)}
@@ -88,16 +88,16 @@ const QuestionCard = () => {
                     onClick={() => handleOptionClick(option)}
                     disabled={selectedOption !== null}
                 >
-                    {/* Shadow Layer (3D Depth) */}
+                    {/* Lapisan Bayangan (Kedalaman 3D) */}
                     <div className={`absolute inset-0 rounded-3xl ${color.shadow} translate-y-2`}></div>
 
-                    {/* Content Layer */}
+                    {/* Lapisan Konten */}
                     <div className={`relative px-6 py-8 rounded-3xl border-2 border-b-0 flex items-center justify-between transition-all duration-100 h-full
                         ${color.bg} ${color.border}
                         ${isSelected ? 'translate-y-2' : '-translate-y-0 group-hover:-translate-y-0.5'}
                     `}>
                          <div className="flex items-center gap-4">
-                            {/* Shape Icon */}
+                            {/* Ikon Bentuk */}
                             <div className="w-10 h-10 bg-black/10 rounded-xl flex items-center justify-center text-white/90 font-black text-lg shadow-inner">
                                 {color.icon}
                             </div>
@@ -106,7 +106,7 @@ const QuestionCard = () => {
                             </span>
                          </div>
                         
-                         {/* Selection Indicator */}
+                         {/* Indikator Pilihan */}
                          {isSelected && <div className="bg-white/20 p-2 rounded-full"><Check size={28} className="text-white" strokeWidth={4} /></div>}
                     </div>
                 </button>
